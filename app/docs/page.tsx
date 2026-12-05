@@ -3,7 +3,7 @@ import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import Code from "@/components/Code";
 import JsonLd from "@/components/JsonLd";
-import { abs, issuesUrl, repoUrl } from "@/lib/site";
+import { abs, issuesUrl, packageRepos, repoUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Documentation: install, udev rule, desktop app and CLI",
@@ -69,8 +69,17 @@ export default function DocsPage() {
         <article className="max-w-3xl space-y-14 leading-relaxed text-muted [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:text-ink [&_h3]:mt-8 [&_h3]:font-semibold [&_h3]:text-ink [&_code]:font-mono [&_code]:text-[13px] [&_:not(pre)>code]:text-ink [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-accent [&_p]:mt-3">
           <section id="install" className="scroll-mt-24">
             <h2>Installing</h2>
+            <p>The recommended way is the package repository for your distribution: Ajazzy is then updated with the rest of your system.</p>
+            {packageRepos.map((r) => (
+              <div key={r.name}>
+                <h3>{r.name}</h3>
+                <p className="text-sm">{r.file}</p>
+                <Code label="Terminal">{r.cmd}</Code>
+              </div>
+            ))}
+            <h3>Single files</h3>
             <p>
-              Every push to <code>main</code> publishes a <a href={`${repoUrl}/releases/latest`}>release</a>. Commands for each file are on the <Link href="/download/">download page</Link>.
+              Each <a href={`${repoUrl}/releases/latest`}>release</a> also has the files below, which do not update by themselves. Commands for each one are on the <Link href="/download/">download page</Link>.
             </p>
             <div className="mt-5 overflow-x-auto rounded-lg border border-line">
               <table className="w-full min-w-[34rem] text-left text-sm">
@@ -92,7 +101,7 @@ sudo make install    # /usr/local by default; set PREFIX= to change`}</Code>
 
           <section id="permissions" className="scroll-mt-24">
             <h2>Permissions</h2>
-            <p>The mouse's configuration interface appears as a <code>/dev/hidraw*</code> device owned by root. A udev rule lets your user talk to it without <code>sudo</code>. The deb, rpm and Arch packages install it.</p>
+            <p>The mouse's configuration interface appears as a <code>/dev/hidraw*</code> device owned by root. A udev rule lets your user talk to it without <code>sudo</code>. The repositories and the deb, rpm and Arch packages install it.</p>
             <p>If the mouse is plugged in and access is missing, the app shows a popup once per run with the full command and a <strong className="text-ink">Copy the command</strong> button. Outside Flatpak it also offers <strong className="text-ink">Fix it automatically</strong>, which asks for your password through <code>pkexec</code>.</p>
             <p>To do it by hand from a source checkout, then replug the mouse or dongle:</p>
             <Code label="Terminal">{`sudo cp udev/71-ajazzy.rules /etc/udev/rules.d/

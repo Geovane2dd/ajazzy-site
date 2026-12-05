@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import Code from "@/components/Code";
-import { releasesUrl, repoUrl } from "@/lib/site";
+import { coprUrl, obsUrl, packageRepos, releasesUrl, repoUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Download Ajazzy for Linux (deb, rpm, Arch, AppImage, Flatpak)",
-  description: "Download the latest Ajazzy release: .deb for Debian/Ubuntu, .rpm for Fedora, an Arch package, AppImage, Flatpak, standalone tarballs, or build from source.",
+  title: "Install Ajazzy on Linux (Fedora, Debian, Ubuntu, openSUSE, Arch)",
+  description: "Install Ajazzy from its package repositories, or download the latest release: .deb for Debian/Ubuntu, .rpm for Fedora, an Arch package, AppImage, Flatpak, standalone tarballs, or build from source.",
   alternates: { canonical: "/download/" },
 };
 
@@ -24,8 +24,22 @@ export default function DownloadPage() {
     <PageShell
       path="/download/"
       title="Download"
-      lead="Every commit to main is built and published as a release. Pick the file for your system and processor."
+      lead="Add the package repository for your distribution to get updates with the rest of your system, or download a single file."
     >
+      <h2 className="text-2xl font-semibold tracking-tight">Package repositories <span className="text-accent">· recommended</span></h2>
+      <p className="mt-3 text-muted">Hosted on <a href={coprUrl} className="underline underline-offset-4 hover:text-accent">Fedora COPR</a> and the <a href={obsUrl} className="underline underline-offset-4 hover:text-accent">openSUSE Build Service</a>.</p>
+      <ul className="mt-8 space-y-8">
+        {packageRepos.map((r) => (
+          <li key={r.name} className="min-w-0 border-t border-line pt-5">
+            <p className="font-mono text-xs text-muted">{r.file}</p>
+            <h3 className="mt-2 text-lg font-semibold tracking-tight">{r.name}</h3>
+            <Code>{r.cmd}</Code>
+          </li>
+        ))}
+      </ul>
+
+      <h2 className="mt-14 text-2xl font-semibold tracking-tight">Single files</h2>
+      <p className="mb-5 mt-3 text-muted">These do not update by themselves.</p>
       <a href={releasesUrl} className="inline-block rounded bg-ink px-5 py-2.5 text-sm font-medium text-bg hover:opacity-85">
         Latest release on GitHub →
       </a>
@@ -33,7 +47,7 @@ export default function DownloadPage() {
         {options.map((o) => (
           <li key={o.name} className="border-t border-line pt-5">
             <p className="font-mono text-xs text-muted">{o.file}</p>
-            <h2 className="mt-2 text-lg font-semibold tracking-tight">{o.name}</h2>
+            <h3 className="mt-2 text-lg font-semibold tracking-tight">{o.name}</h3>
             <Code>{o.cmd}</Code>
           </li>
         ))}
@@ -43,7 +57,7 @@ export default function DownloadPage() {
       <section className="mt-14 grid gap-10 md:grid-cols-2">
         <div>
           <h2 className="text-xl font-semibold tracking-tight">After installing</h2>
-          <p className="mt-3 text-muted">The deb, rpm and Arch packages set up access to the mouse for you. With the AppImage, Flatpak or tarballs, follow the popup in the app, or run this from a source checkout or tarball folder (use the path to <code className="font-mono text-sm">71-ajazzy.rules</code>). See <Link href="/docs/#permissions" className="underline underline-offset-4 hover:text-accent">Permissions</Link>.</p>
+          <p className="mt-3 text-muted">The repositories and the deb, rpm and Arch packages set up access to the mouse for you. With the AppImage, Flatpak or tarballs, follow the popup in the app, or run this from a source checkout or tarball folder (use the path to <code className="font-mono text-sm">71-ajazzy.rules</code>). See <Link href="/docs/#permissions" className="underline underline-offset-4 hover:text-accent">Permissions</Link>.</p>
           <Code>{`sudo cp udev/71-ajazzy.rules /etc/udev/rules.d/
 sudo udevadm control --reload-rules && sudo udevadm trigger`}</Code>
         </div>

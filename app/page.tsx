@@ -206,7 +206,7 @@ ajazzyctl keys set 5 volume-up`}</Code>
           <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-16 md:flex-row md:items-center md:justify-between">
             <div>
               <h2 className="text-3xl font-semibold tracking-tight">Install Ajazzy</h2>
-              <p className="mt-2 max-w-xl opacity-70">Packages for Debian, Ubuntu, Fedora and Arch, an AppImage and a Flatpak, or build it from source.</p>
+              <p className="mt-2 max-w-xl opacity-70">Package repositories for Fedora, Debian, Ubuntu, openSUSE and Arch, plus an AppImage and a Flatpak.</p>
             </div>
             <div className="flex flex-wrap gap-3 text-sm font-medium">
               <Link href="/download/" className="rounded-md bg-accent px-5 py-3 text-accent-ink hover:opacity-90">Download</Link>
