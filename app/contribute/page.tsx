@@ -36,7 +36,7 @@ export default function ContributePage() {
           <li>Copy <code className="font-mono text-sm text-ink">devices/aj159.h</code> as a template and fill in the entries. Leave <code className="font-mono text-sm text-ink">confirmed</code> at 0 until tested.</li>
           <li>Add the include and a line in the <code className="font-mono text-sm text-ink">groups[]</code> table in <code className="font-mono text-sm text-ink">devices/registry.c</code>.</li>
           <li>Build, plug in the mouse and try each feature with <code className="font-mono text-sm text-ink">ajazzyctl</code>. Enable the matching <code className="font-mono text-sm text-ink">AJAZZ_CAP_*</code> bits for what works.</li>
-          <li>Open a pull request.</li>
+          <li>Run <code className="font-mono text-sm text-ink">make test</code>, then open a pull request.</li>
         </ol>
         <Code label="Extracting config.xml">{`innoextract -e "AJAZZ Driver (X)-x.x.x.x.exe"
 cat app/config.xml`}</Code>

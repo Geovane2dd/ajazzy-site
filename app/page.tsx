@@ -9,7 +9,7 @@ import { abs, author, description, devices, faq, features, releasesUrl, repoUrl,
 const facts = [
   ["License", "GPL-3.0"],
   ["Built with", "C11, GTK4, libadwaita"],
-  ["Packages", ".deb, .rpm, tarballs"],
+  ["Packages", "deb, rpm, Arch, AppImage, Flatpak"],
   ["Connection", "USB and 2.4G dongle"],
 ];
 
@@ -124,7 +124,7 @@ export default function HomePage() {
                 <p className={eyebrow}>Buttons and macros</p>
                 <h2 className={h2}>Remap anything. Record the rest.</h2>
                 <p className="mt-4 leading-relaxed text-muted">
-                  Click a button on the product photo and pick a function, record a keyboard shortcut, set rapid-fire or assign a macro with your real timing.
+                  Click a button on the mouse picture and pick a function, record a keyboard shortcut, set rapid-fire or assign a macro with your real timing.
                   Macros live on the mouse, per button.
                 </p>
               </div>
@@ -206,7 +206,7 @@ ajazzyctl keys set 5 volume-up`}</Code>
           <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-16 md:flex-row md:items-center md:justify-between">
             <div>
               <h2 className="text-3xl font-semibold tracking-tight">Install Ajazzy</h2>
-              <p className="mt-2 max-w-xl opacity-70">Packages for Debian, Ubuntu, Fedora and openSUSE, or build it from source.</p>
+              <p className="mt-2 max-w-xl opacity-70">Packages for Debian, Ubuntu, Fedora and Arch, an AppImage and a Flatpak, or build it from source.</p>
             </div>
             <div className="flex flex-wrap gap-3 text-sm font-medium">
               <Link href="/download/" className="rounded-md bg-accent px-5 py-3 text-accent-ink hover:opacity-90">Download</Link>

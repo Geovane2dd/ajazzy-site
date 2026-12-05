@@ -39,7 +39,7 @@ export const devices: Device[] = [
 ];
 
 export const features = [
-  ["Native desktop app", "A GTK4 and libadwaita app that follows your system theme, with a tray icon showing the battery level and English and Portuguese interfaces. Nothing to apply: every change goes straight to the mouse."],
+  ["Native desktop app", "A GTK4 and libadwaita app that follows your system theme, with a tray icon showing the battery level (not in the Flatpak) and English and Portuguese interfaces. Nothing to apply: every change goes straight to the mouse."],
   ["DPI and report rate", "Six DPI stages with values and indicator colours, the number of stages the DPI button cycles through, and 125, 250, 500 or 1000 Hz polling."],
   ["Lighting", "Off, steady (any RGB) and breathing with up to 7 colours run in the mouse's firmware. Colour cycle and custom fade are software effects and only run while Ajazzy is open; the app labels them as such."],
   ["Buttons", "Mouse functions, media keys, system shortcuts, any keyboard shortcut, rapid-fire, or disabled. Macros can be assigned per button."],
@@ -64,11 +64,11 @@ export const faq = [
   },
   {
     q: "Do I need root to use it?",
-    a: "Only once, to install a udev rule that gives your user access to the mouse's /dev/hidraw device. After that Ajazzy runs as a normal user.",
+    a: "Only once, to install a udev rule that gives your user access to the mouse's /dev/hidraw device. The .deb, .rpm and Arch packages install it for you. Otherwise the app shows a popup with the command, and outside Flatpak it can apply it for you. After that Ajazzy runs as a normal user.",
   },
   {
     q: "Which Linux distributions are supported?",
-    a: "Each release provides a .deb, an .rpm and standalone tarballs. It can also be built from source on any distribution with a C11 compiler and, for the GUI, GTK4 and libadwaita.",
+    a: "Each release provides a .deb, an .rpm, an Arch package, an AppImage, a Flatpak bundle and standalone tarballs, for x86_64 and ARM64 (the Arch package is x86_64 only). It can also be built from source on any distribution with a C11 compiler and, for the GUI, GTK4 and libadwaita.",
   },
   {
     q: "What license is Ajazzy under?",

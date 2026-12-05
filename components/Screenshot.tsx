@@ -5,7 +5,7 @@ export default function Screenshot({ name, alt, priority }: { name: string; alt:
     <img
       src={`${basePath}/screens/${name}.webp`}
       alt={alt}
-      width={1120}
+      width={1186}
       height={1048}
       loading={priority ? "eager" : "lazy"}
       decoding="async"
